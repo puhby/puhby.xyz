@@ -1,0 +1,24 @@
+---
+// src/components/MusicPlayer.astro
+---
+
+<audio id="bgMusic" loop autoplay style="display:none;">
+  <source src="/audio/bgmusic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById('bgMusic');
+  audio.volume = 0.3;
+
+  if (audio.paused) {
+    document.addEventListener('click', () => {
+      audio.play().catch(() => {});
+    }, { once: true });
+    document.addEventListener('touchstart', () => {
+      audio.play().catch(() => {});
+    }, { once: true });
+    document.addEventListener('keydown', () => {
+      audio.play().catch(() => {});
+    }, { once: true });
+  }
+</script>

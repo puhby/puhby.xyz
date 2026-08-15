@@ -1,0 +1,30 @@
+---
+import Layout from "@/components/Layout.astro";
+import { Pompompurin } from "@/components/Pompompurin";
+import { Socials } from "@/components/Socials";
+import { HeroPolaroid } from "@/components/HeroPolaroid";
+import MusicPlayer from "@/components/MusicPlayer.astro";
+---
+
+<Layout>
+    <MusicPlayer />
+    <main
+        class="m-auto flex w-3xl max-w-full flex-col gap-6 px-8 pt-24 md:px-0">
+        <div class="flex justify-between">
+            <div class="flex flex-col">
+                <Pompompurin client:load className="w-32" />
+                <h1 class="text-4xl font-bold lowercase -mt-2">
+                    Hello there, i'm <span class="text-pink-200">puhby</span>!
+                </h1>
+                <p class="text-lg opacity-50">
+                    she / her · poland · 15 years old
+                </p>
+            </div>
+            <div class="h-0 overflow-y-visible max-md:hidden">
+                <HeroPolaroid client:load />
+            </div>
+        </div>
+
+        <Socials client:load />
+    </main>
+</Layout>
